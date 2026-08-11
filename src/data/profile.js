@@ -1,17 +1,17 @@
 export const profile = {
   name: "Fahad Shaikh",
-  location: "New York City",
-  headline: "Data Scientist (ML Engineering / People Analytics) • LLMs / GenAI (RAG) • AWS",
+  location: "New York, NY",
+  headline: "Data Scientist | Search & Retrieval | RAG & NLP | Hybrid Search",
 
   heroBlurb:
-    "I build production-oriented ML systems and modern GenAI applications (LLMs, RAG, embeddings, vector search) with strong evaluation and MLOps practices. With nearly six years of hands-on experience across data analytics, business intelligence, and machine learning, I transform complex—often unstructured—data into clear, actionable insights that drive measurable business outcomes. I’ve worked with Fortune 100 teams to deliver people analytics dashboards, customer segmentation models, anomaly detection frameworks, and automated reporting pipelines that improve operational efficiency and inform strategic decision-making.",
+    "Data Scientist with 5+ years of experience building search and retrieval systems, NLP applications, and machine-learning products. I combine keyword and vector retrieval, evaluate relevance in production, and communicate practical results to technical and non-technical teams.",
 
-  email: "fs12516n@pace.edu",
+  email: "fahad.biz1997@gmail.com",
   phone: "+1 (329) 204 9984",
 
   links: {
     linkedin: "https://www.linkedin.com/in/fahad-shaikh-b807b6147/",
     github: "https://github.com/Fahad-sha",
-    resumePdf: "/resume/Fahad_Resume.pdf"
+    resumePdf: "https://drive.google.com/file/d/1yATc2PBEWI4CkXomw2vZ4XXuIaN56ySd/view?usp=drive_link"
   }
 };

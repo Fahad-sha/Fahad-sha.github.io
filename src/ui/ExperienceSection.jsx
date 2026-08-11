@@ -87,7 +87,7 @@ export default function ExperienceSection({ limit = null, showTools = true, show
           <div className="text-xs font-semibold tracking-widest text-zinc-500">EXPERIENCE</div>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-900">Work Experience</h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-700">
-            6+ years across ML engineering, GenAI (RAG), forecasting, and analytics. Highlights the most relevant engineering and modeling outcomes.
+            5+ years across search and retrieval, NLP, forecasting, analytics, and applied machine learning.
           </p>
         </div>
 

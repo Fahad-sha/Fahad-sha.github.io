@@ -1,6 +1,6 @@
 // src/App.jsx
 import { NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 import HomePage from "./routes/HomePage.jsx";
@@ -8,7 +8,6 @@ import ProjectsPage from "./routes/ProjectsPage.jsx";
 import ProjectDetailPage from "./routes/ProjectDetailPage.jsx";
 import ExperiencePage from "./routes/ExperiencePage.jsx";
 import ArticlesPage from "./routes/ArticlesPage.jsx";
-import ResearchPage from "./routes/ResearchPage.jsx";
 import LiveAppsPage from "./routes/LiveAppsPage.jsx";
 import NotFoundPage from "./routes/NotFoundPage.jsx";
 
@@ -21,10 +20,10 @@ function NavItem({ to, children }) {
       to={to}
       className={({ isActive }) =>
         [
-          "rounded-full px-3 py-1 text-sm font-medium transition",
+          "nav-link",
           isActive
-            ? "bg-zinc-900 text-white"
-            : "text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900",
+            ? "nav-link-active"
+            : "",
         ].join(" ")
       }
     >
@@ -44,6 +43,15 @@ function ScrollToTop() {
 export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = window.localStorage.getItem("theme");
+    return savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    window.localStorage.setItem("theme", theme);
+  }, [theme]);
 
   const goToContact = () => {
     const scroll = () => {
@@ -60,49 +68,49 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-900">
+    <div className="site-shell min-h-screen">
       <ScrollToTop />
 
-      {/* Global background */}
-      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(1200px_600px_at_20%_10%,rgba(59,130,246,0.10),transparent_55%),radial-gradient(900px_520px_at_80%_30%,rgba(34,197,94,0.10),transparent_55%),radial-gradient(900px_520px_at_50%_90%,rgba(168,85,247,0.08),transparent_55%)]" />
-        <div className="absolute inset-0 bg-grid opacity-70" />
-      </div>
-
-      <header className="sticky top-0 z-50">
-        <div className="mx-auto max-w-6xl px-4 py-3">
-          <div className="flex items-center justify-between rounded-2xl border border-zinc-200 bg-white/80 px-4 py-2 shadow-sm backdrop-blur">
-            <NavLink to="/" className="flex items-center gap-3 font-semibold tracking-tight">
+      <header className="app-header">
+        <div className="app-nav">
+            <NavLink to="/" className="brand-mark">
               <img
                 src={asset("/avatar/profile.jpg")}
                 alt="Fahad Shaikh"
-                className="h-9 w-9 rounded-full object-cover border border-zinc-300"
+                className="h-9 w-9 rounded-full object-cover"
                 loading="eager"
                 onError={(e) => (e.currentTarget.style.display = "none")}
               />
-              <span className="hidden sm:inline">{profile.name}</span>
+              <span>{profile.name}</span>
             </NavLink>
 
-            <nav className="flex items-center gap-4">
+            <nav className="app-links" aria-label="Primary navigation">
               <NavItem to="/">Home</NavItem>
               <NavItem to="/projects">Projects</NavItem>
               <NavItem to="/experience">Experience</NavItem>
               <NavItem to="/articles">Articles</NavItem>
-              <NavItem to="/research">Research</NavItem>
               <NavItem to="/apps">Live Apps</NavItem>
               <button
                 type="button"
                 onClick={goToContact}
-                className="rounded-full px-3 py-1 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900"
+                className="nav-link"
               >
                 Contact
               </button>
             </nav>
-          </div>
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={() => setTheme((currentTheme) => currentTheme === "dark" ? "light" : "dark")}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            >
+              <span aria-hidden="true">{theme === "dark" ? "Light" : "Dark"}</span>
+              <span className="theme-toggle-dot" />
+            </button>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4">
+      <main className="app-content">
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
@@ -117,26 +125,25 @@ export default function App() {
               <Route path="/projects/:slug" element={<ProjectDetailPage />} />
               <Route path="/experience" element={<ExperiencePage />} />
               <Route path="/articles" element={<ArticlesPage />} />
-              <Route path="/research" element={<ResearchPage />} />
               <Route path="/apps" element={<LiveAppsPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </motion.div>
         </AnimatePresence>
 
-        <footer className="mt-14 border-t border-zinc-200 py-10 text-center text-sm text-zinc-600">
-          <div id="contact" className="mx-auto max-w-2xl scroll-mt-24">
-            <div className="text-xs font-semibold tracking-widest text-zinc-500">CONTACT</div>
-            <div className="mt-3">
+        <footer className="app-footer">
+          <div id="contact" className="footer-content scroll-mt-24">
+            <div className="footer-label">CONTACT</div>
+            <div className="footer-contact">
               <div>
                 Email:{" "}
-                <a className="underline" href={`mailto:${profile.email}`}>
+                <a href={`mailto:${profile.email}`}>
                   {profile.email}
                 </a>
               </div>
               <div className="mt-1">Phone: {profile.phone}</div>
             </div>
-            <div className="mt-6 text-xs text-zinc-500">
+            <div className="footer-copyright">
               © {new Date().getFullYear()} {profile.name}.
             </div>
           </div>
